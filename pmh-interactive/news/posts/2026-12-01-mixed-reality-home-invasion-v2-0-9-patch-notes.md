@@ -2,7 +2,7 @@
 title: Mixed Reality Home Invasion + v2.0.9 Patch Notes!
 game: obsessive-shadow
 type: Release
-version: 2v.0.9
+version: v2.0.9
 date: 2026-12-01
 platforms: steam meta playstation
 thumbnail: media/2026-12-01-image-2026-12-01-082418858.png
