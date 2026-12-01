@@ -855,7 +855,8 @@ function signIn() {
   const state = `${crypto.randomUUID()}.${popup ? 'popup' : 'page'}`;
   const url = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({
     client_id: EDITOR_AUTH.clientId,
-    redirect_uri: location.origin + location.pathname,
+    // Fixed path: Pages also serves this page at /news/editor, which GitHub won't accept as a callback.
+    redirect_uri: `${location.origin}/news/editor.html`,
     state,
   });
   expectedState = state;
