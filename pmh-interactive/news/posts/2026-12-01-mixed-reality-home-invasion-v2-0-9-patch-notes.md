@@ -27,6 +27,19 @@ This time the terror has followed you home… Based on the horrifying survival h
 # Subtitles & Localization
 The game now has subtitles for both VR & Non-VR Mode alike with English, French, and Spanish all supported! There are plans to support additional languages as well. This currently only available on the Meta VR Version but it'll be rolling out to Steam today and PS5 will follow close behind in the coming days/week! I want to thank one of our very own VR community members, ['El Rocco'](https://x.com/RoccoVR4Player) for the French translations as well!
 
+# Patch notes:
+- Fixed a bug with the Emergency broadcast alert being silent specifically after the 'Mike's Guitars' Commercial plays
+- Updated the Main Menu UI for both VR and Non-VR both visually and functionally
+- Fix certain UI Scaling issues
+- Improved the video quality of the 'PMH Interactive' startup cinematic (Non-VR)
+- Improved framerate in the Main Menu for Meta Quest Pro
+- Added 'Mixed Reality: Home Invasion' Mode
+- Added Subtitles options to the Audio settings tab of the settings screen in the Main Menu
+- Added localization support for Spanish and French for all UI and Subtitles
+- Updated Credits to feature some new names
+
+*As of writing this, the update is only live for Meta VR, but it'll be rolling out to Steam ***TODAY*** and PS5 will follow close behind in the coming week! I am also still working with valve to get the game Steam Frame verified.*
+
 # XBOX Release Status
 The XBOX version is pretty much done! Right now a few things are just being prepped to submit it to Microsoft for Platform Certification, but it will support XBOX Series X|S **&** XBOX One at Launch! The goal is to eventually see about getting it added to XBOX Game pass, but we shall see!
 
