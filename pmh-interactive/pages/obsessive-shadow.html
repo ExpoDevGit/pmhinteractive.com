@@ -356,6 +356,7 @@
       .tos-body { padding: 4rem var(--gutter); gap: 2.25rem; }
       .tos-stores { flex-direction: column; align-items: stretch; }
       .tos-btn { justify-content: center; align-self: stretch; }
+    .tos-btn[hidden] { display: none; }
       .tos-merch { padding: 4.5rem var(--gutter); }
     }
   </style>
@@ -492,11 +493,17 @@
           <a href="https://store.playstation.com/en-us/concept/10013882" target="_blank" rel="noopener" class="tos-btn">
             <img src="../images/logos/playstation.svg" alt="" class="brand-mark" /> PlayStation
           </a>
-          <a href="https://www.xbox.com/en-in/games/store/the-obsessive-shadow/9nbgsdk6bvvp" target="_blank" rel="noopener" class="tos-btn">
+          <a href="https://www.xbox.com/en-us/games/store/the-obsessive-shadow/9nbgsdk6bvvp" target="_blank" rel="noopener" class="tos-btn">
             <img src="../images/logos/xbox.svg" alt="" class="brand-mark" /> Xbox
           </a>
-          <span class="tos-btn disabled">
+          <span class="tos-btn disabled" hidden>
             <img src="../images/logos/epicgames.svg" alt="" class="brand-mark" /> Epic Games - Coming Soon
+          </span>
+          <span class="tos-btn disabled">
+            <img src="../images/logos/ios.svg" alt="" class="brand-mark" /> iOS - Coming Soon
+          </span>
+          <span class="tos-btn disabled">
+            <img src="../images/logos/android.svg" alt="" class="brand-mark" /> Android - Coming Soon
           </span>
         </div>
 
