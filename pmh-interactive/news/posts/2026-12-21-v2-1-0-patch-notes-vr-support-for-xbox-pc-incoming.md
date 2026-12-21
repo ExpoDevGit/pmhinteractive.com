@@ -28,7 +28,6 @@ General Changes (All Platforms/Modes):
 
 Speaking of Steam, the game is on sale for -20% off during Steam's Winter sale! Go get it while it's hot! (Or cold considering the time of year).
 
-![](media/2026-12-21-image-nl5s.png)
 
 ### :playstation: PS5 / PSVR2:
 - Fixed an issue with stick drift scrolling through menus, such as Language options, on their own.
