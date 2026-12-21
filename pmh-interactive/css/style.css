@@ -630,7 +630,7 @@ footer { background: var(--bg2); border-top: 1px solid var(--border-dim); paddin
 .plat-playstation { --c: #3d8bff; --logo: url('../images/logos/playstation.svg'); }
 .plat-xbox        { --c: #52b043; --logo: url('../images/logos/xbox.svg'); }
 .plat-epic        { --c: #f2f2f2; --logo: url('../images/logos/epicgames.svg'); }
-.plat-pico        { --c: #f2f2f2; --logo: url('../images/logos/pico.svg'); --a: 1.83; }
+.plat-pico        { --c: #f2f2f2; --logo: url('../images/logos/pico.svg'); --a: 3.39; }
 .plat-switch      { --c: #ff4554; --logo: url('../images/logos/nintendoswitch.svg'); }
 .plat-switch2     { --c: #ff4554; --logo: url('../images/logos/nintendoswitch2.svg'); --a: 1.5; }
 .plat-ios         { --c: #f2f2f2; --logo: url('../images/logos/ios.svg'); --a: 1.71; }
