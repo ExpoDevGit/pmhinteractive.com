@@ -91,6 +91,8 @@
     .plat-toggle:hover { color: #fff; border-color: rgba(255,255,255,0.25); }
     .plat-toggle[aria-pressed="true"] { color: #fff; border-color: var(--teal); background: var(--teal-subtle); }
     .plat-toggle[aria-pressed="true"] .plats { filter: none; opacity: 1; }
+    /* Buttons are small: PICO gets its round mark here, the preview keeps the wordmark */
+    .plat-toggle .plat-pico, #plat-buttons .plat-pico { --logo: url('../images/logos/pico-icon.svg'); --a: 1; }
 
     .ed-thumb { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: start; }
     .ed-thumb-drop {
