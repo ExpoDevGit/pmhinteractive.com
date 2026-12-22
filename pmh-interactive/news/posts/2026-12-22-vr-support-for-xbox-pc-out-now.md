@@ -5,7 +5,7 @@ type: Update
 version: 2.1.0
 date: 2026-12-22
 platforms: steam xbox
-thumbnail: media/2026-12-22-image-2026-12-22-132607617.png
+thumbnail: media/2026-12-22-image-2026-12-22-132853214.png
 summary: Improvements for Xbox Series X|S/One/PC + VR Support Arrives for Xbox PC is out now!
 ---
 
