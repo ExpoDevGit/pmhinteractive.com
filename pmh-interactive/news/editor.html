@@ -390,7 +390,8 @@
 <dialog id="dlg-done">
   <form method="dialog">
     <h2>Published</h2>
-    <p>It'll be live in about a minute at<br /><a id="done-url" target="_blank" rel="noopener"></a></p>
+    <p id="done-wait">Putting it on the site. That usually takes a minute or two, and the link shows up here once the post is live.</p>
+    <p id="done-live" hidden><span id="done-lead"></span><br /><a id="done-url" target="_blank" rel="noopener"></a></p>
     <p class="ed-hint">You can <a id="done-actions" target="_blank" rel="noopener">watch it deploy on GitHub</a>.</p>
     <div class="dlg-actions"><button value="ok" class="btn btn-primary">Nice</button></div>
   </form>
@@ -963,7 +964,7 @@ $('publish').addEventListener('click', async () => {
 
   $('publish').disabled = true;
   try {
-    await commit(`${editing ? 'Update' : 'Post'} news: ${post.title}`, [
+    const ref = await commit(`${editing ? 'Update' : 'Post'} news: ${post.title}`, [
       ...files.map(([p, file]) => ({ path: `pmh-interactive/${p}`, file })),
       { path, content: text },
     ]);
@@ -973,9 +974,11 @@ $('publish').addEventListener('click', async () => {
     showAccount();
     update();
     status('');
-    $('done-url').href = $('done-url').textContent = `${SITE_URL}/news/${slug}/`;
     $('done-actions').href = `${GITHUB}/actions`;
+    $('done-wait').hidden = false;
+    $('done-live').hidden = true;
     $('dlg-done').showModal();
+    showWhenLive(ref.object.sha, slug);
     loadPostList();
   } catch (err) {
     status(`Couldn't publish: ${err.message}`, true);
@@ -983,6 +986,38 @@ $('publish').addEventListener('click', async () => {
     $('publish').disabled = false;
   }
 });
+
+// The post only exists on the site once the deploy for its commit finishes, and Pages lets a
+// browser keep a 404 for ten minutes, so the link waits for news/build.json (written by
+// tools/build-news.js) to report a build that includes this commit.
+let watching = 0;
+
+async function showWhenLive(sha, slug) {
+  const run = ++watching;
+  const url = `${SITE_URL}/news/${slug}/`;
+  const included = new Map();
+  const deadline = Date.now() + 6 * 60000;
+
+  while (run === watching && Date.now() < deadline) {
+    await new Promise(r => setTimeout(r, 5000));
+    try {
+      const built = (await (await fetch(`${SITE_URL}/news/build.json?t=${Date.now()}`, { cache: 'no-store' })).json()).sha;
+      if (built && built !== sha && !included.has(built)) {
+        included.set(built, ['ahead', 'identical'].includes((await gh(`/compare/${sha}...${built}`)).status));
+      }
+      if (built === sha || included.get(built)) break;
+    } catch {}
+  }
+  if (run !== watching) return;
+
+  const late = Date.now() >= deadline;
+  $('done-lead').textContent = late ? 'This is taking longer than usual. It should show up soon at' : "It's live at";
+  $('done-url').textContent = url;
+  $('done-url').href = `${url}?v=${sha.slice(0, 7)}`; // skips any copy of the page the browser kept
+  $('done-wait').hidden = true;
+  $('done-live').hidden = false;
+  if (!$('dlg-done').open) status(late ? 'The site is taking longer than usual to update.' : `It's live: ${url}`, late);
+}
 
 // ════════ Open / new / delete ════════
 

@@ -144,8 +144,11 @@ the site). Fill in the title, game and the rest, write the post, and press
 The page is locked until you press **Sign in with GitHub**. GitHub checks your
 password and two-factor code, then the editor opens, but only for an account that
 can write to this repository. **Publish** puts the post and any images you added
-onto the site in one go, and it's live about a minute later. You stay signed in
-until you close the tab or press **Sign Out**, for 8 hours at most.
+onto the site in one go. The site takes a minute or two to update, and the
+editor shows the post's link once it's actually live. Opening the address
+before then gives a 404 that your browser can keep showing for up to 10
+minutes. You stay signed in until you close the tab or press **Sign Out**, for
+8 hours at most.
 
 - **Edit a published post**: pick it from the drop-down, change it, press Publish.
 - **Images & videos**: drag them into the text box, paste them, or use **Media**.
@@ -265,8 +268,9 @@ in `css/style.css` with its colour.
 
 `tools/build-news.js` runs during deploy. It turns each post into
 `news/<name>/index.html`, with link previews for Discord, X and the like, and
-writes `news/index.json` for the news cards. Those files are generated, so
-they're git-ignored. A post with a mistake in it gets skipped with a warning in
+writes `news/index.json` for the news cards, plus `news/build.json`, which
+records the commit the build came from so the editor can tell when a post is
+live. Those files are generated, so they're git-ignored. A post with a mistake in it gets skipped with a warning in
 the Actions log instead of breaking the deploy.
 
 To preview locally with posts: `npm run preview` (needs Node), then open

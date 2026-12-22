@@ -108,4 +108,6 @@ ${related.map(e => cardHTML(e, '../../')).join('\n')}
 }
 
 await writeFile(join(NEWS, 'index.json'), JSON.stringify(index, null, 1) + '\n');
+// The editor reads this to know when a post it just published has gone live.
+await writeFile(join(NEWS, 'build.json'), JSON.stringify({ sha: process.env.GITHUB_SHA || null }) + '\n');
 console.log(`news: built ${posts.length} post${posts.length === 1 ? '' : 's'}`);
