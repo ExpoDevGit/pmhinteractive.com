@@ -840,6 +840,11 @@ const sessionStore = {
 const signInChannel = 'BroadcastChannel' in window ? new BroadcastChannel('pmh-news-signin') : null;
 let expectedState = null;
 
+// GitHub only sends you back to the exact Callback URL set on the GitHub App, but Pages also
+// serves this page as /news/editor, so always hand GitHub the editor.html address.
+const REDIRECT_URI = new URL('editor.html', location.href).href;
+if (!location.pathname.endsWith('/editor.html')) history.replaceState(null, '', REDIRECT_URI + location.search + location.hash);
+
 function gate(message, busy = false) {
   $('gate-error').hidden = !message || busy;
   $('gate-error').textContent = busy ? '' : message || '';
@@ -855,7 +860,7 @@ function signIn() {
   const state = `${crypto.randomUUID()}.${popup ? 'popup' : 'page'}`;
   const url = 'https://github.com/login/oauth/authorize?' + new URLSearchParams({
     client_id: EDITOR_AUTH.clientId,
-    redirect_uri: location.origin + location.pathname,
+    redirect_uri: REDIRECT_URI,
     state,
   });
   expectedState = state;

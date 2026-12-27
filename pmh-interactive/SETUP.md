@@ -210,6 +210,15 @@ export const EDITOR_AUTH = {
 Commit, wait a minute, and the sign-in button works. If the secret ever
 leaks, generate a new one on the GitHub App and update the Worker's secret.
 
+**If GitHub says "Be careful! The redirect_uri is not associated with this
+application"**, the app's Callback URL doesn't match. The editor always sends
+GitHub back to `https://pmhinteractive.com/news/editor.html` (or
+`http://localhost:8000/news/editor.html` when testing). Open the app at
+github.com/settings/apps (or the organization's **Settings → Developer settings
+→ GitHub Apps** if the organization owns it), click **Edit**, and make sure that exact
+address is listed under **Callback URL**: `https`, no `www`, ending in
+`editor.html`. Save, then sign in again.
+
 ### Writing by hand
 
 A post is a Markdown file in `news/posts/`. The file name becomes the address:
