@@ -24,6 +24,7 @@ pmh-interactive/
 │   ├── games.html          ← Full catalog
 │   ├── obsessive-shadow.html ← The Obsessive Shadow franchise page
 │   ├── privacy.html        ← Privacy policy
+│   ├── terms.html          ← Terms and conditions
 │   ├── redeem.html         ← Convention key redemption (noindex)
 │   └── countdown.html      ← Standalone teaser page
 ├── images/
